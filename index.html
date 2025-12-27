@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ishaa - Banglish Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --wa-green: #00a884;
+        --wa-green-dark: #008f72;
+        --wa-bubble-user: #dcf8c6;
+        --wa-bubble-ai: #ffffff;
+      }
+
+      body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f0f2f5;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .whatsapp-bg {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .whatsapp-bg::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-repeat: repeat;
+        background-size: 400px;
+        pointer-events: none;
+        z-index: 0;
+        transition: background-image 0.4s ease, opacity 0.4s ease;
+      }
+
+      .light .whatsapp-bg::before {
+        background-image: url('https://i.pinimg.com/originals/97/c0/07/97c00759d90d7ad30ebc3fb3d6efb66e.jpg');
+        opacity: 0.06;
+      }
+
+      .dark .whatsapp-bg::before, 
+      .darker .whatsapp-bg::before {
+        background-image: url('https://i.pinimg.com/originals/ab/ab/60/abab60f06ab52fa7846593e6ae0c9a0b.png');
+        opacity: 0.04;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.1);
+        border-radius: 10px;
+      }
+
+      @keyframes dot-pulse {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.4); opacity: 1; }
+      }
+      .animate-dot-1 { animation: dot-pulse 1s infinite 0s; }
+      .animate-dot-2 { animation: dot-pulse 1s infinite 0.2s; }
+      .animate-dot-3 { animation: dot-pulse 1s infinite 0.4s; }
+      
+      .message-bubble-in {
+        animation: bubble-in 0.12s ease-out;
+      }
+      @keyframes bubble-in {
+        0% { transform: scale(0.97) translateY(2px); opacity: 0; }
+        100% { transform: scale(1) translateY(0); opacity: 1; }
+      }
+
+      .theme-transition {
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      /* Professional WhatsApp Tail Styling - High Precision */
+      .bubble-tail::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 14px;
+        height: 14px;
+        z-index: 1;
+      }
+
+      .sender-user .bubble-tail::before {
+        right: -8px;
+        background: inherit;
+        clip-path: polygon(0 0, 0 100%, 100% 0);
+      }
+
+      .sender-ai .bubble-tail::before {
+        left: -8px;
+        background: inherit;
+        clip-path: polygon(100% 0, 0 0, 100% 100%);
+      }
+
+      .premium-shadow {
+        box-shadow: 0 1px 0.5px rgba(0,0,0,0.1);
+      }
+      
+      @keyframes bounce-subtle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-bounce-subtle { animation: bounce-subtle 2s infinite; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body class="light">
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Ishaa - Your Banglish Companion",
+  "description": "A WhatsApp-style chat application featuring Ishaa, a young Bangladeshi college student who interacts in casual Banglish with a mix of sweet and sassy tones.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
